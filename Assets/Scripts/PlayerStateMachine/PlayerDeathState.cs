@@ -5,5 +5,12 @@ namespace PlayerStateMachine
         public PlayerDeathState(Player player, StateMachine stateMachine, string animationBoolName) : base(player, stateMachine, animationBoolName)
         {
         }
+
+        public override void Enter()
+        {
+            base.Enter();
+            
+            this.PlayerInputSet.Disable();
+        }
     }
 }
