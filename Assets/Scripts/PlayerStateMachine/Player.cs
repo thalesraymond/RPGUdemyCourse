@@ -38,6 +38,7 @@ namespace PlayerStateMachine
         public PlayerDashState DashState { get; private set; }
         public PlayerBasicAttackState BasicAttackState { get; private set; }
         public PlayerJumpAttackState JumpAttackState { get; private set; }
+        public PlayerDeathState DeathState { get; private set; }
         
         #endregion
 
@@ -60,7 +61,6 @@ namespace PlayerStateMachine
         {
             base.Awake();
             
-            
             this.Input = new PlayerInputSet();
         
             this.IdleState = new PlayerIdleState(this, this.StateMachine, "idle");
@@ -72,6 +72,7 @@ namespace PlayerStateMachine
             this.DashState = new PlayerDashState(this, this.StateMachine, "dash");
             this.BasicAttackState = new PlayerBasicAttackState(this, this.StateMachine, "basicAttack");
             this.JumpAttackState = new PlayerJumpAttackState(this, this.StateMachine, "jumpAttack");
+            this.DeathState = new PlayerDeathState(this, this.StateMachine, "death");
         }
 
         protected override void Start()

@@ -33,6 +33,9 @@ public class Entity : MonoBehaviour
 
     public bool IsGrounded { get; private set; }
     
+    private EntityHealth _entityHealth;
+    public bool IsDead => this._entityHealth != null && this._entityHealth.IsDead;
+    
     protected virtual void Awake()
     {
         this.StateMachine = new StateMachine();
@@ -52,8 +55,9 @@ public class Entity : MonoBehaviour
     protected virtual void Start()
     {
         // Base 
+        this._entityHealth = this.GetComponent<EntityHealth>();
     }
-
+    
     private void SetIsGrounded()
     {
         var hit = Physics2D.Raycast(this.groundCheck.position, 

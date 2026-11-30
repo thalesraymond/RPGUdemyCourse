@@ -27,6 +27,9 @@ public abstract class PlayerState : EntityState
 
         if (this.PlayerInputSet.Player.Dash.WasPressedThisFrame() && this.CanDash()) 
             return this.Player.DashState;
+        
+        if(this.Player.IsDead)
+            return this.Player.DeathState;
 
         return null;
     }
