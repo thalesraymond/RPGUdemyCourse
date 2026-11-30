@@ -8,6 +8,8 @@ namespace PlayerStateMachine
 {
     public class Player : Entity
     {
+        public static event Action OnPlayerDeath;
+        
         [Header("Movement Settings")]
         [SerializeField, Range(0f,1f)] private float inAirMoveMultiplier = 0.5f;
         [SerializeField] public float jumpForce = 10f;
@@ -85,6 +87,11 @@ namespace PlayerStateMachine
         protected override void Update()
         {
             base.Update();
+        }
+
+        public void InvokeDeath()
+        {
+            OnPlayerDeath?.Invoke();
         }
     }
 }

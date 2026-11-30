@@ -33,6 +33,9 @@ namespace Enemies
             
             if (nextState != null)
                 return nextState;
+            
+            if (this.EnemyObject.IsPlayerDead)
+                return this.EnemyObject.IdleState;
 
             if (this.EnemyObject.PlayerDetection()) 
                 this._lastTimePlayerDetected = Time.time;

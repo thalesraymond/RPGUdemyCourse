@@ -15,9 +15,14 @@ namespace Enemies
             if(nextState != null)
                 return nextState;
 
-            return this.TriggerCalled 
-                ? this.EnemyObject.BattleState 
-                : null;
+            if (this.TriggerCalled)
+            {
+                return this.EnemyObject.IsPlayerDead
+                    ? this.EnemyObject.IdleState
+                    : this.EnemyObject.BattleState;
+            }
+
+            return null;
         }
     }
 }

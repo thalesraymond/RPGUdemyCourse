@@ -1,3 +1,5 @@
+using System;
+using PlayerStateMachine;
 using UnityEngine;
 
 namespace Enemies
@@ -35,6 +37,23 @@ namespace Enemies
         public EnemyAttackState AttackState { get; private set; }
         public EnemyBattleState BattleState { get; private set; }
         public EnemyDeadState DeadState { get; private set; }
+        
+        public bool IsPlayerDead { get; private set; }
+
+        private void OnEnable()
+        {
+            Player.OnPlayerDeath += this.HandlePlayerDeath;
+        }
+
+        private void OnDisable()
+        {
+            Player.OnPlayerDeath -= this.HandlePlayerDeath;
+        }
+        
+        private void HandlePlayerDeath()
+        {
+            this.IsPlayerDead = true;
+        }
 
         protected override void Awake()
         {
@@ -68,6 +87,9 @@ namespace Enemies
 
         public RaycastHit2D PlayerDetection()
         {
+            if (this.IsPlayerDead)
+                return default;
+
             var hit =  Physics2D.Raycast(
                 this.playerCheck.position, 
                 Vector2.right * this.FacingDirection, 

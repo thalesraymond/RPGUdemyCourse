@@ -11,6 +11,7 @@ namespace PlayerStateMachine
             base.Enter();
             
             this.PlayerInputSet.Disable();
+            this.Player.InvokeDeath();
         }
     }
 }
