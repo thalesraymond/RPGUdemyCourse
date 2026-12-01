@@ -33,14 +33,15 @@ public class Entity : MonoBehaviour
 
     public bool IsGrounded { get; private set; }
     
-    private EntityHealth _entityHealth;
-    public bool IsDead => this._entityHealth != null && this._entityHealth.IsDead;
+    protected EntityHealth EntityHealth { get; private set; }
+    public bool IsDead => this.EntityHealth != null && this.EntityHealth.IsDead;
     
     protected virtual void Awake()
     {
         this.StateMachine = new StateMachine();
         this.Animator = this.GetComponentInChildren<Animator>();
         this.RigidBody2D = this.GetComponent<Rigidbody2D>();
+        this.EntityHealth = this.GetComponent<EntityHealth>();
     }
 
     protected virtual void Update()
@@ -55,7 +56,6 @@ public class Entity : MonoBehaviour
     protected virtual void Start()
     {
         // Base 
-        this._entityHealth = this.GetComponent<EntityHealth>();
     }
     
     private void SetIsGrounded()

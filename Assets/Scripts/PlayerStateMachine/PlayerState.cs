@@ -25,11 +25,15 @@ public abstract class PlayerState : EntityState
         var next = base.Update();
         if (next != null) return next;
 
+        if (this.Player.IsDead)
+        {
+            return this.StateMachine.CurrentState == this.Player.DeathState
+                ? null
+                : this.Player.DeathState;
+        }
+
         if (this.PlayerInputSet.Player.Dash.WasPressedThisFrame() && this.CanDash()) 
             return this.Player.DashState;
-        
-        if(this.Player.IsDead)
-            return this.Player.DeathState;
 
         return null;
     }

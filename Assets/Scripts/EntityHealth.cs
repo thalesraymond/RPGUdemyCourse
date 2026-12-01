@@ -11,6 +11,7 @@ public class EntityHealth : MonoBehaviour
     [SerializeField] protected float currentHealth;
     [SerializeField] protected bool isDead;
     
+    public event Action OnDied;
     public bool IsDead => this.isDead;
     
     [Header("On Damage Knockback")]
@@ -75,7 +76,11 @@ public class EntityHealth : MonoBehaviour
 
     private void Die()
     {
+        if (this.isDead)
+            return;
+
         this.isDead = true;
         Debug.Log("Entity died.");
+        this.OnDied?.Invoke();
     }
 }

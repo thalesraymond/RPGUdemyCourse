@@ -52,11 +52,17 @@ namespace PlayerStateMachine
             
             this.Input.Player.Movement.performed += ctx => this.MovementInput = ctx.ReadValue<Vector2>(); 
             this.Input.Player.Movement.canceled += _ => this.MovementInput = Vector2.zero;
+
+            if (this.EntityHealth != null)
+                this.EntityHealth.OnDied += this.HandleDeath;
         }
         
         private void OnDisable()
         {
             this.Input.Disable();
+
+            if (this.EntityHealth != null)
+                this.EntityHealth.OnDied -= this.HandleDeath;
         }
 
         protected override void Awake()
@@ -89,7 +95,7 @@ namespace PlayerStateMachine
             base.Update();
         }
 
-        public void InvokeDeath()
+        private void HandleDeath()
         {
             OnPlayerDeath?.Invoke();
         }
