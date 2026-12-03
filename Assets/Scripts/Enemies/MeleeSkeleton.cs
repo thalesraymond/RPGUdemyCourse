@@ -1,5 +1,3 @@
-using System;
-using SharedBehavioursInterfaces;
 using UnityEngine;
 
 namespace Enemies
@@ -12,19 +10,8 @@ namespace Enemies
             this.StateMachine.Initialize(this.IdleState);
         }
 
-        protected override void Update()
+        protected override void OnCounterAttackReceived(Transform attacker)
         {
-            base.Update();
-        }
-
-        public override void HandleCounterAttackReceived()
-        {
-            if (!this.InCounterWindow)
-                return;
-            
-            this.InCounterWindow = false;
-            this.EnemyVFX.EnableCounterWindow(false);
-
             this.RequestState(this.StunnedState);
         }
     }

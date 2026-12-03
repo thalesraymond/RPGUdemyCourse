@@ -25,5 +25,11 @@ namespace Enemies
 
             return null;
         }
+
+        public override void Exit()
+        {
+            base.Exit();
+            this.EnemyObject.EnableCounterWindow(false);
+        }
     }
 }

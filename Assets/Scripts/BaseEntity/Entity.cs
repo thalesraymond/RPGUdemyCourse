@@ -123,10 +123,20 @@ namespace BaseEntity
 
         public void ReceiveKnockback(Vector2 force, float duration)
         {
-            if (this._knockbackCoroutine != null)
-                this.StopCoroutine(this._knockbackCoroutine);
-        
+            this.CancelKnockback();
+
             this._knockbackCoroutine = this.StartCoroutine(this.ReceiveKnockbackCoroutine(force, duration));
+        }
+
+        public void CancelKnockback()
+        {
+            if (this._knockbackCoroutine != null)
+            {
+                this.StopCoroutine(this._knockbackCoroutine);
+                this._knockbackCoroutine = null;
+            }
+
+            this._isKnockbackActive = false;
         }
 
         private IEnumerator ReceiveKnockbackCoroutine(Vector2 force, float duration)
@@ -138,6 +148,7 @@ namespace BaseEntity
             yield return new WaitForSeconds(duration);
         
             this._isKnockbackActive = false;
+            this._knockbackCoroutine = null;
         
             this.RigidBody2D.linearVelocity = Vector2.zero;
         }

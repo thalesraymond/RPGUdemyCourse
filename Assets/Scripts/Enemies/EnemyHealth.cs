@@ -23,7 +23,7 @@ namespace Enemies
             if (!this.isDead && damage > 0f)
             {
                 this._enemy.RecordDamage(attacker);
-                this._enemy.HandleCounterAttackReceived();
+                this._enemy.HandleCounterAttackReceived(attacker);
             }   
         }
     }

@@ -12,6 +12,7 @@ namespace Enemies
         {
             base.Enter();
 
+            this.EnemyObject.EnableCounterWindow(false);
             this.Animator.enabled = false; // disable animation to freeze enemy before death
             this.RigidBody2D.gravityScale = this.EnemyObject.deathGravityScale;
             this.RigidBody2D.linearVelocity = new Vector2(this.RigidBody2D.linearVelocity.x, this.EnemyObject.deathVelocityY);

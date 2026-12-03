@@ -1,7 +1,10 @@
+using UnityEngine;
+
 namespace SharedBehavioursInterfaces
 {
     public interface ICounterable
     {
-        public void HandleCounterAttackReceived();
+        public bool CanBeCountered { get; }
+        public bool HandleCounterAttackReceived(Transform attacker);
     }
 }

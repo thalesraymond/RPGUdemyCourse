@@ -11,7 +11,6 @@ namespace Enemies
         [Header("Stun Details")] 
         public float stunnedDuration = 1;
         public Vector2 stunVelocity = new Vector2(7,7);
-        [SerializeField] public bool canBeStunned;
         
         [Header("Battle Details")]
         public float battleMoveSpeed = 3f;
@@ -52,6 +51,8 @@ namespace Enemies
         protected EnemyVFX EnemyVFX;
         protected bool InCounterWindow { get; set; }
 
+        public virtual bool CanBeCountered => this.InCounterWindow && !this.IsDead;
+
         private void OnEnable()
         {
             Player.OnPlayerDeath += this.HandlePlayerDeath;
@@ -67,10 +68,31 @@ namespace Enemies
             this.IsPlayerDead = true;
         }
 
-        public void EnableCounterWindow(bool enable) => this.InCounterWindow = enable;
-        public virtual void HandleCounterAttackReceived()
+        public void EnableCounterWindow(bool enable)
         {
-            // Behaviour will be in overriden enemies
+            this.InCounterWindow = enable;
+
+            if (this.EnemyVFX != null)
+                this.EnemyVFX.EnableCounterWindow(enable);
+        }
+
+        public bool HandleCounterAttackReceived(Transform attacker)
+        {
+            if (!this.CanBeCountered)
+                return false;
+
+            this.EnableCounterWindow(false);
+
+            if (attacker != null)
+                this.HandleRotate(attacker.position.x - this.transform.position.x);
+
+            this.OnCounterAttackReceived(attacker);
+            return true;
+        }
+
+        protected virtual void OnCounterAttackReceived(Transform attacker)
+        {
+            // Behaviour will be in overridden enemies
         }
 
         protected override void Awake()

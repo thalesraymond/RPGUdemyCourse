@@ -8,6 +8,10 @@ namespace Enemies
         [Header("Counter Attack Window")] 
         [SerializeField] private GameObject attackAlert;
         
-        public void EnableCounterWindow(bool enable) => this.attackAlert.SetActive(enable);
+        public void EnableCounterWindow(bool enable)
+        {
+            if (this.attackAlert != null)
+                this.attackAlert.SetActive(enable);
+        }
     }
 }

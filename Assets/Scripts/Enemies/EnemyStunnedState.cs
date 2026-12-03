@@ -13,6 +13,7 @@ namespace Enemies
         {
             base.Enter();
 
+            this.EnemyObject.CancelKnockback();
             this.StateTimer = this.EnemyObject.stunnedDuration;
             this.RigidBody2D.linearVelocity = new Vector2(
                 this.EnemyObject.stunVelocity.x * -this.EnemyObject.FacingDirection,
