@@ -19,7 +19,6 @@ namespace Enemies
         {
             base.TakeDamage(damage, attacker);
             
-            
             if (!this.isDead && damage > 0f)
             {
                 this._enemy.RecordDamage(attacker);
