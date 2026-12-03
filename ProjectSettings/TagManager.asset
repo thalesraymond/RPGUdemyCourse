@@ -44,6 +44,9 @@ TagManager:
   - name: details
     uniqueID: 3882998251
     locked: 0
+  - name: chest
+    uniqueID: 439658031
+    locked: 0
   - name: enemy
     uniqueID: 4009589479
     locked: 0
