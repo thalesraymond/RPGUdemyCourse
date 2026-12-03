@@ -2,7 +2,7 @@ using System;
 using PlayerStateMachine;
 using UnityEngine;
 
-public class EntityHealth : MonoBehaviour
+public class EntityHealth : MonoBehaviour, IDamageable
 {
     private EntityVFX _entityVFX;
     private Entity _entity;

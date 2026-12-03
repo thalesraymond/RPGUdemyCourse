@@ -16,8 +16,8 @@ public class EntityCombat : MonoBehaviour
         var attacker = this.GetComponent<Transform>();
         foreach (var targetCollider in targetColliders)  
         {
-            var entityHealth = targetCollider.GetComponent<EntityHealth>();
-            entityHealth?.TakeDamage(this.damageValue, attacker);
+            var damageable = targetCollider.GetComponent<IDamageable>();
+            damageable?.TakeDamage(this.damageValue, attacker);
         }
     }
     
