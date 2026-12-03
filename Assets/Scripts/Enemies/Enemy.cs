@@ -6,6 +6,10 @@ namespace Enemies
 {
     public class Enemy : Entity
     {
+        [Header("Stun Details")] 
+        public float stunnedDuration = 1;
+        public Vector2 stunVelocity = new Vector2(7,7);
+        
         [Header("Battle Details")]
         public float battleMoveSpeed = 3f;
         public float attackDistance = 2f;
@@ -37,8 +41,11 @@ namespace Enemies
         public EnemyAttackState AttackState { get; private set; }
         public EnemyBattleState BattleState { get; private set; }
         public EnemyDeadState DeadState { get; private set; }
+        public EnemyStunnedState StunnedState { get; private set; }
         
         public bool IsPlayerDead { get; private set; }
+        
+        private EntityState _pendingState;
 
         private void OnEnable()
         {
@@ -64,6 +71,7 @@ namespace Enemies
             this.AttackState = new EnemyAttackState(this, this.StateMachine, "attack");
             this.BattleState = new EnemyBattleState(this, this.StateMachine, "battle");
             this.DeadState = new EnemyDeadState(this, this.StateMachine, "empty");
+            this.StunnedState = new EnemyStunnedState(this, this.StateMachine, "stunned");
             
             var speedRatio = this.moveSpeed > 0f
                 ? this.battleMoveSpeed / this.moveSpeed
@@ -102,6 +110,21 @@ namespace Enemies
             }
 
             return hit;
+        }
+        
+        protected void RequestState(EntityState state)
+        {
+            if (this.IsDead || state == null)
+                return;
+
+            this._pendingState = state;
+        }
+        
+        public EntityState ConsumePendingState()
+        {
+            var state = this._pendingState;
+            this._pendingState = null;
+            return state;
         }
         
         protected override void OnDrawGizmosSelected()

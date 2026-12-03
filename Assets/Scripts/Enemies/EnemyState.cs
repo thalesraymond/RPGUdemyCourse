@@ -24,8 +24,16 @@ namespace Enemies
             if (nextState != null) 
                 return nextState;
             
-            if (this.EnemyObject.HealthComponent.IsDead && this.StateMachine.CurrentState != this.EnemyObject.DeadState) 
-                return this.EnemyObject.DeadState;
+            if (this.EnemyObject.IsDead)
+            {
+                return this.StateMachine.CurrentState == this.EnemyObject.DeadState
+                    ? null
+                    : this.EnemyObject.DeadState;
+            }
+            
+            var pendingState = this.EnemyObject.ConsumePendingState();
+            if (pendingState != null)
+                return pendingState;
             
             return null;
         }

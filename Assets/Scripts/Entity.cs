@@ -142,6 +142,8 @@ public class Entity : MonoBehaviour
         this.RigidBody2D.linearVelocity = Vector2.zero;
     }
     
+    
+    
     protected virtual void OnDrawGizmosSelected()
     {
         if (this.groundCheck == null)

@@ -1,3 +1,4 @@
+using SharedBehavioursInterfaces;
 using UnityEngine;
 
 public class Chest : MonoBehaviour, IDamageable

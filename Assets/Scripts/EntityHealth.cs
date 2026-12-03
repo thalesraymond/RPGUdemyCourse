@@ -1,5 +1,6 @@
 using System;
 using PlayerStateMachine;
+using SharedBehavioursInterfaces;
 using UnityEngine;
 
 public class EntityHealth : MonoBehaviour, IDamageable
