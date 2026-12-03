@@ -1,3 +1,4 @@
+using BaseEntity;
 using UnityEngine;
 
 namespace PlayerStateMachine

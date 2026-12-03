@@ -1,3 +1,4 @@
+using BaseEntity;
 using UnityEngine;
 
 namespace Enemies
@@ -11,12 +12,14 @@ namespace Enemies
         public override void Enter()
         {
             base.Enter();
+            this.EnemyObject.EnableCounterWidow(false);
 
             this.StateTimer = this.EnemyObject.stunnedDuration;
             this.RigidBody2D.linearVelocity = new Vector2(
                 this.EnemyObject.stunVelocity.x * -this.EnemyObject.FacingDirection,
                 this.EnemyObject.stunVelocity.y
             );
+            
         }
 
         public override EntityState Update()

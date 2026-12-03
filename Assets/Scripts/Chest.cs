@@ -1,3 +1,4 @@
+using BaseEntity;
 using SharedBehavioursInterfaces;
 using UnityEngine;
 

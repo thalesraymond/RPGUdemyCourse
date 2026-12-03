@@ -1,3 +1,5 @@
+using BaseEntity;
+
 public class StateMachine
 {
     public EntityState CurrentState { get; private set; }

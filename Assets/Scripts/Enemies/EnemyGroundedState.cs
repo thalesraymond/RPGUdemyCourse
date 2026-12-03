@@ -1,3 +1,5 @@
+using BaseEntity;
+
 namespace Enemies
 {
     public class EnemyGroundedState : EnemyState

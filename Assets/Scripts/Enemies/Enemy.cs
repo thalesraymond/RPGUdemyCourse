@@ -1,14 +1,17 @@
 using System;
+using BaseEntity;
 using PlayerStateMachine;
+using SharedBehavioursInterfaces;
 using UnityEngine;
 
 namespace Enemies
 {
-    public class Enemy : Entity
+    public class Enemy : Entity, ICounterable
     {
         [Header("Stun Details")] 
         public float stunnedDuration = 1;
         public Vector2 stunVelocity = new Vector2(7,7);
+        [SerializeField] public bool canBeStunned;
         
         [Header("Battle Details")]
         public float battleMoveSpeed = 3f;
@@ -60,6 +63,11 @@ namespace Enemies
         private void HandlePlayerDeath()
         {
             this.IsPlayerDead = true;
+        }
+
+        public virtual void HandleCounterAttackReceived()
+        {
+            // Behaviour will be in overriden enemies
         }
 
         protected override void Awake()
@@ -126,6 +134,8 @@ namespace Enemies
             this._pendingState = null;
             return state;
         }
+        
+        public void EnableCounterWidow(bool enable) => this.canBeStunned = enable;
         
         protected override void OnDrawGizmosSelected()
         {

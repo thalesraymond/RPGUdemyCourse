@@ -12,8 +12,16 @@ namespace Enemies
             this.StateMachine.Initialize(this.IdleState);
         }
 
-        public void HandleCounterAttackReceived()
+        protected override void Update()
         {
+            base.Update();
+        }
+
+        public override void HandleCounterAttackReceived()
+        {
+            if (!this.canBeStunned)
+                return;
+
             this.RequestState(this.StunnedState);
         }
     }

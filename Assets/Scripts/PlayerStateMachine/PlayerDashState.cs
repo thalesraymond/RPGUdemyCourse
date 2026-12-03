@@ -1,3 +1,4 @@
+using BaseEntity;
 using UnityEngine;
 using Vector2 = UnityEngine.Vector2;
 

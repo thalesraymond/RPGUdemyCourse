@@ -1,3 +1,5 @@
+using BaseEntity;
+
 namespace PlayerStateMachine
 {
     public class PlayerGroundedState : PlayerState
