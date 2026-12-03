@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Enemies
 {
-    public class MeleeSkeleton : Enemy, ICounterable
+    public class MeleeSkeleton : Enemy
     {
         protected override void Start()
         {
