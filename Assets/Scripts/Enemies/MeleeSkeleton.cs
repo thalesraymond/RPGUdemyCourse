@@ -19,8 +19,11 @@ namespace Enemies
 
         public override void HandleCounterAttackReceived()
         {
-            if (!this.canBeStunned)
+            if (!this.InCounterWindow)
                 return;
+            
+            this.InCounterWindow = false;
+            this.EnemyVFX.EnableCounterWindow(false);
 
             this.RequestState(this.StunnedState);
         }

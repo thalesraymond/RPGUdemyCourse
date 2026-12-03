@@ -49,6 +49,8 @@ namespace Enemies
         public bool IsPlayerDead { get; private set; }
         
         private EntityState _pendingState;
+        protected EnemyVFX EnemyVFX;
+        protected bool InCounterWindow { get; set; }
 
         private void OnEnable()
         {
@@ -65,6 +67,7 @@ namespace Enemies
             this.IsPlayerDead = true;
         }
 
+        public void EnableCounterWindow(bool enable) => this.InCounterWindow = enable;
         public virtual void HandleCounterAttackReceived()
         {
             // Behaviour will be in overriden enemies
@@ -73,6 +76,9 @@ namespace Enemies
         protected override void Awake()
         {
             base.Awake();
+            
+            this.EnemyVFX = this.GetComponent<EnemyVFX>();
+
             this.HealthComponent = this.GetComponent<EnemyHealth>();
             this.IdleState = new EnemyIdleState(this, this.StateMachine, "idle");
             this.MoveState = new EnemyMoveState(this, this.StateMachine, "move");
@@ -135,7 +141,6 @@ namespace Enemies
             return state;
         }
         
-        public void EnableCounterWidow(bool enable) => this.canBeStunned = enable;
         
         protected override void OnDrawGizmosSelected()
         {

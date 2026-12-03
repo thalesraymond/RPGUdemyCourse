@@ -12,7 +12,6 @@ namespace Enemies
         public override void Enter()
         {
             base.Enter();
-            this.EnemyObject.EnableCounterWidow(false);
 
             this.StateTimer = this.EnemyObject.stunnedDuration;
             this.RigidBody2D.linearVelocity = new Vector2(
