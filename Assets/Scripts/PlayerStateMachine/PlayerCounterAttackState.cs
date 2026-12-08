@@ -43,6 +43,9 @@ namespace PlayerStateMachine
         public override EntityState Update()
         {
             var nextState = base.Update();
+            
+            // avoid player being able to move
+            this.RigidBody2D.linearVelocity = Vector2.zero;
 
             if (nextState != null) return nextState;
 

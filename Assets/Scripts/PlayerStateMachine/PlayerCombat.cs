@@ -17,7 +17,7 @@ namespace PlayerStateMachine
             {
                 var counterable = target.GetComponent<ICounterable>();
 
-                if (counterable == null) continue;
+                if (counterable == null || !counterable.CanBeCountered) continue;
 
                 hasCounteredSomebody = true;
                 counterable.HandleCounterAttackReceived(this.AttackerTransform);
