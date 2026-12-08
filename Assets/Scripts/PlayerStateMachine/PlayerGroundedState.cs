@@ -17,6 +17,12 @@ namespace PlayerStateMachine
             {
                 return this.Player.JumpState;
             }
+            
+            if(this.PlayerInputSet.Player.CounterAttack.WasPressedThisFrame() 
+               && this.StateMachine.CurrentState != this.Player.CounterAttackState)
+            {
+                return this.Player.CounterAttackState;
+            }
 
             // Avoid player falling (without jump input) in the wrong state
             // this changes to fall state if the player is falling (e.g. after walking off a ledge)

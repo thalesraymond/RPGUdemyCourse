@@ -72,7 +72,7 @@ namespace Enemies
         {
             this.InCounterWindow = enable;
 
-            if (this.EnemyVFX != null)
+            if (this.EnemyVFX)
                 this.EnemyVFX.EnableCounterWindow(enable);
         }
 

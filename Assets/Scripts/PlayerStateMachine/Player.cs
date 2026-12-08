@@ -42,6 +42,7 @@ namespace PlayerStateMachine
         public PlayerBasicAttackState BasicAttackState { get; private set; }
         public PlayerJumpAttackState JumpAttackState { get; private set; }
         public PlayerDeathState DeathState { get; private set; }
+        public PlayerCounterAttackState CounterAttackState { get; private set; }
         
         #endregion
 
@@ -82,6 +83,7 @@ namespace PlayerStateMachine
             this.BasicAttackState = new PlayerBasicAttackState(this, this.StateMachine, "basicAttack");
             this.JumpAttackState = new PlayerJumpAttackState(this, this.StateMachine, "jumpAttack");
             this.DeathState = new PlayerDeathState(this, this.StateMachine, "death");
+            this.CounterAttackState = new PlayerCounterAttackState(this, this.StateMachine, "counterAttack");
         }
 
         protected override void Start()
