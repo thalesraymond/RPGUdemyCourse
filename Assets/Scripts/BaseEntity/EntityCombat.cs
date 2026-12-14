@@ -7,6 +7,7 @@ namespace BaseEntity
     public class EntityCombat : MonoBehaviour
     {
         public float damageValue = 1;
+        private EntityVFX _entityVFX;
     
         [Header("TargetDetection")]
         [SerializeField] private Transform targetCheck;
@@ -18,6 +19,7 @@ namespace BaseEntity
         private void Awake()
         {
             this.AttackerTransform = this.GetComponent<Transform>();
+            this._entityVFX = this.GetComponent<EntityVFX>();
         }
 
         public void PerformAttack()
@@ -26,7 +28,12 @@ namespace BaseEntity
             foreach (var targetCollider in targetColliders)  
             {
                 var damageable = targetCollider.GetComponent<IDamageable>();
-                damageable?.TakeDamage(this.damageValue, this.AttackerTransform);
+                
+                if (damageable == null)
+                    continue;
+                
+                damageable.TakeDamage(this.damageValue, this.AttackerTransform);
+                this._entityVFX.CreateOnHitVFX(targetCollider.transform);
             }
         }
     

@@ -65038,6 +65038,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EntityVFX
   onDamageMaterial: {fileID: 2100000, guid: 1bad3a08a29fd35ec81abcb7445501d5, type: 2}
   onDamageVFXDuration: 0.2
+  hitVFXPrefab: {fileID: 0}
+  hitColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &313871053
 GameObject:
   m_ObjectHideFlags: 0
@@ -66146,6 +66148,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemies.EnemyVFX
   onDamageMaterial: {fileID: 2100000, guid: 1bad3a08a29fd35ec81abcb7445501d5, type: 2}
   onDamageVFXDuration: 0.2
+  hitVFXPrefab: {fileID: 1428709183452625822, guid: 992b9a83202d7d2f495343ad823d3201, type: 3}
+  hitColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
   attackAlert: {fileID: 10045784}
 --- !u!1 &700986067
 GameObject:
@@ -272747,7 +272751,7 @@ Tilemap:
       - {fileID: -8834423205497081501, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: -1888627308780717856, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: 6415180595139034459, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
-      m_AnimationSpeed: 9.913402
+      m_AnimationSpeed: 4.397115
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 16, y: 0, z: 0}
@@ -272760,7 +272764,7 @@ Tilemap:
       - {fileID: -8834423205497081501, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: -1888627308780717856, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: 6415180595139034459, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
-      m_AnimationSpeed: 9.350423
+      m_AnimationSpeed: 4.87144
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -276176,6 +276180,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EntityVFX
   onDamageMaterial: {fileID: 2100000, guid: 1bad3a08a29fd35ec81abcb7445501d5, type: 2}
   onDamageVFXDuration: 0.2
+  hitVFXPrefab: {fileID: 1428709183452625822, guid: 992b9a83202d7d2f495343ad823d3201, type: 3}
+  hitColor: {r: 0.7848822, g: 0.9528302, b: 0, a: 1}
 --- !u!114 &1627843686
 MonoBehaviour:
   m_ObjectHideFlags: 0
