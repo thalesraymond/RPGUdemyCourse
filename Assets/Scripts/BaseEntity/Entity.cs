@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -5,7 +6,9 @@ namespace BaseEntity
 {
     public class Entity : MonoBehaviour
     {
-        protected StateMachine StateMachine { get; set; }
+        public event Action OnFlipped;
+        
+        protected StateMachine StateMachine { get; private set; }
     
         [Header("Base Movement Settings")]
         [SerializeField] public float moveSpeed = 5f;
@@ -21,8 +24,8 @@ namespace BaseEntity
         [SerializeField] private Transform secondaryWallCheck;
         public bool IsBodyFullyTouchingWall { get; private set; }
         public bool IsTouchingWall { get; private set; }
-    
-        public int FacingDirection => this.transform.localScale.x > 0 ? 1 : -1;
+
+        public int FacingDirection { get; private set; } = 1;
     
         public Rigidbody2D RigidBody2D { get; private set; }
         public Animator Animator { get; private set; }
@@ -99,21 +102,24 @@ namespace BaseEntity
 
         public void HandleRotate(float xDirection)
         {
-            var localScale = this.transform.localScale;
-
-            if (xDirection < 0)
-                localScale.x = -Mathf.Abs(localScale.x);
-            else if (xDirection > 0)
-                localScale.x = Mathf.Abs(localScale.x);
-
-            this.transform.localScale = localScale;
+            switch (xDirection)
+            {
+                case 0:
+                    return;
+                case > 0 when this.FacingDirection != 1:
+                case < 0 when this.FacingDirection != -1:
+                    this.Flip();
+                    break;
+            }
         }
 
         public void Flip()
         {
-            var localScale = this.transform.localScale;
-            localScale.x *= -1;
-            this.transform.localScale = localScale;
+            this.transform.Rotate(0,180,0);
+            
+            this.FacingDirection *= -1;
+            
+            this.OnFlipped?.Invoke();
         }
     
         public void CalCurrentStateAnimationTrigger()

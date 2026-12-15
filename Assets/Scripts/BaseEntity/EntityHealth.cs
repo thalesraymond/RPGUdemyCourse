@@ -10,11 +10,23 @@ namespace BaseEntity
         private Entity _entity;
     
         [SerializeField] protected float maxHealth = 100;
-        [SerializeField] protected float currentHealth;
+        [SerializeField] private float currentHealth;
+
+        public float CurrentHealth
+        {
+            get => this.currentHealth;
+            private set
+            {
+                this.currentHealth = Mathf.Clamp(value, 0f, this.maxHealth);;
+                this.OnHealthChanged?.Invoke(this.currentHealth, this.maxHealth);
+            }
+        }
+
         [SerializeField] protected bool isDead;
     
         public event Action OnDied;
         public bool IsDead => this.isDead;
+        public event Action<float,float> OnHealthChanged; // Current and Max Health
     
         [Header("On Damage Knockback")]
         [SerializeField] protected Vector2 knockbackPower = new(1.5f, 2.5f);
@@ -23,17 +35,18 @@ namespace BaseEntity
         [SerializeField] private float heavyKnockbackDuration = 0.5f;
     
         [Header("On Heavy Damage")]
-        [SerializeField] protected float heavyDamageThreshold = 0.3f; 
+        [SerializeField] protected float heavyDamageThreshold = 0.3f;
 
         protected virtual void Awake()
         {
             this._entityVFX = this.GetComponent<EntityVFX>();
             this._entity = this.GetComponent<Entity>();
-            this.currentHealth = this.maxHealth;
         
+            this.CurrentHealth = this.maxHealth;
             if(this._entityVFX == null)
                 throw new MissingComponentException("EntityVFX");
         }
+        
 
         public virtual void TakeDamage(float damage, Transform attacker)
         {
@@ -71,9 +84,8 @@ namespace BaseEntity
 
         private void ReduceHealth(float damage)
         {
-            this.currentHealth -= damage;
-
-            if (this.currentHealth <= 0) this.Die();
+            this.CurrentHealth -= damage;
+            if (this.CurrentHealth <= 0) this.Die();
         }
 
         private void Die()
