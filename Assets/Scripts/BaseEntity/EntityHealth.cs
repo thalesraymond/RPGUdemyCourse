@@ -49,10 +49,10 @@ namespace BaseEntity
         }
         
 
-        public virtual void TakeDamage(float damage, Transform attacker)
+        public virtual bool TakeDamage(float damage, Transform attacker)
         {
             if (this.IsDead)
-                return;
+                return false;
         
             this._entityVFX.PlayOnDamageVFX();
 
@@ -61,11 +61,13 @@ namespace BaseEntity
             var isHeavyDamage = this.IsHeavyDamage(damage);
 
             if (this.IsDead)
-                return; 
+                return false; 
             
             this._entity.ReceiveKnockback(
                 this.CalculateKnockbackPower(attacker, isHeavyDamage), 
                 this.CalculateKnockbackDuration(isHeavyDamage));
+
+            return true;
         }
 
         private Vector2 CalculateKnockbackPower(Transform attacker, bool isHeavyDamage)

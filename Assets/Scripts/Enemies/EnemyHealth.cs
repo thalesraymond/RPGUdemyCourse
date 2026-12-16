@@ -16,15 +16,15 @@ namespace Enemies
             this._enemy = this.GetComponent<Enemy>();
         }
 
-        public override void TakeDamage(float damage, Transform attacker)
+        public override bool TakeDamage(float damage, Transform attacker)
         {
-            base.TakeDamage(damage, attacker);
+            var canTakeDamage = base.TakeDamage(damage, attacker);
+
+            if (this.IsDead || damage <= 0f || !canTakeDamage) return false;
             
-            if (!this.isDead && damage > 0f)
-            {
-                this._enemy.RecordDamage(attacker);
-                //this._enemy.HandleCounterAttackReceived(attacker);
-            }   
+            this._enemy.RecordDamage(attacker);
+            
+            return true;
         }
     }
 }

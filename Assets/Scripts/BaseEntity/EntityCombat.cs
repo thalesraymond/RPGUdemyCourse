@@ -32,8 +32,9 @@ namespace BaseEntity
                 if (damageable == null)
                     continue;
                 
-                damageable.TakeDamage(this.damageValue, this.AttackerTransform);
-                this._entityVFX.CreateOnHitVFX(targetCollider.transform);
+                var damageTaken = damageable.TakeDamage(this.damageValue, this.AttackerTransform);
+                
+                if(damageTaken) this._entityVFX.CreateOnHitVFX(targetCollider.transform);
             }
         }
     
