@@ -9,13 +9,23 @@ namespace Enemies
         {
         }
 
+        public override void Enter()
+        {
+            base.Enter();
+            this.StateTimer = this.EnemyObject.maxAttackDuration;
+            this.EnemyObject.SetVelocity(new Vector2(0, this.EnemyObject.RigidBody2D.linearVelocity.y));
+        }
+
         public override EntityState Update()
         {
             var nextState = base.Update();
             
             if(nextState != null)
                 return nextState;
-
+            
+            if (this.StateTimer <= 0)
+                return this.EnemyObject.BattleState;
+            
             if (this.TriggerCalled)
             {
                 return this.EnemyObject.IsPlayerDead
@@ -30,6 +40,7 @@ namespace Enemies
         {
             base.Exit();
             this.EnemyObject.EnableCounterWindow(false);
+            this.EnemyObject.RecordAttackTime();
         }
     }
 }

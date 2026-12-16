@@ -13,13 +13,16 @@ namespace Enemies
         public Vector2 stunVelocity = new Vector2(7,7);
         
         [Header("Battle Details")]
+        public float attackCooldown = 1f;
         public float battleMoveSpeed = 3f;
         public float attackDistance = 2f;
         public float attackHeightTolerance = 1f;
         public float battleTimeDuration = 5f;
+        public float maxAttackDuration = 5f;
         public float minimumRetreatDistance = 1f;
         public Vector2 retreatVelocity;
         public float BattleMoveAnimationMultiplier { get; private set; }
+        public float LastAttackTime { get; private set; } = float.NegativeInfinity;
         
         [Header("Enemy Movement Settings")]
         public float idleTime;
@@ -124,6 +127,9 @@ namespace Enemies
         {
             base.Update();
         }
+        
+        public void RecordAttackTime() => this.LastAttackTime = Time.time;
+        public bool CanAttack() => Time.time >= this.LastAttackTime + this.attackCooldown;
         
         public void RegisterTarget(Transform target)
         {

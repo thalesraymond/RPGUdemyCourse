@@ -46,9 +46,19 @@ namespace Enemies
             
             if (!this.EnemyObject.IsGrounded)
                 return null;
-            
+
             if (this.WithinAttackRange() && hit && !this.ShouldRetreat())
-                return this.EnemyObject.AttackState;
+            {
+                // Wait for attack cooldown if necessary
+                if (this.EnemyObject.CanAttack())
+                    return this.EnemyObject.AttackState;
+                
+                // if attack cooldown is not ready, do not move towards player and keep looking at player
+                this.EnemyObject.SetVelocity(new Vector2(0f, this.RigidBody2D.linearVelocity.y));
+                this.EnemyObject.HandleRotate(this.GetDirectionToPlayer());
+                return null;
+                
+            }
             
             this.MoveTowardsPlayer();
 
