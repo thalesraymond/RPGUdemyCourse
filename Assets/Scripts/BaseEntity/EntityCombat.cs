@@ -38,7 +38,7 @@ namespace BaseEntity
                 if (this._entityVFX == null)
                 {
                     Debug.LogWarning("No VFX assigned to entity");
-                    return;
+                    continue;
                 }
                     
                 this._entityVFX.CreateOnHitVFX(targetCollider.transform);
