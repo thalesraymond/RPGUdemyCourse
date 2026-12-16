@@ -26,13 +26,17 @@ namespace UI
         {
             this._entity.OnFlipped += this.OnFlipped;
             this._entityHealth.OnHealthChanged += this.OnHealthChanged;
+            this._entityHealth.OnDied += this.OnEntityDeath;
         }
 
         private void OnDisable()
         {
             this._entity.OnFlipped -= this.OnFlipped;
             this._entityHealth.OnHealthChanged -= this.OnHealthChanged;
+            this._entityHealth.OnDied -= this.OnEntityDeath;
         }
+        
+        private void OnEntityDeath() => this.gameObject.SetActive(false);
 
         private void OnFlipped() => this.transform.rotation = Quaternion.identity;
 
