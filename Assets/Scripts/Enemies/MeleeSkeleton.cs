@@ -10,9 +10,11 @@ namespace Enemies
             this.StateMachine.Initialize(this.IdleState);
         }
 
-        protected override void OnCounterAttackReceived(Transform attacker)
+        protected override bool OnCounterAttackReceived(Transform attacker)
         {
             this.RequestState(this.StunnedState);
+
+            return true;
         }
     }
 }

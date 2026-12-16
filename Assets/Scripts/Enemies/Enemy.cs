@@ -93,9 +93,9 @@ namespace Enemies
             return true;
         }
 
-        protected virtual void OnCounterAttackReceived(Transform attacker)
+        protected virtual bool OnCounterAttackReceived(Transform attacker)
         {
-            // Behaviour will be in overridden enemies
+            return false;
         }
 
         protected override void Awake()
