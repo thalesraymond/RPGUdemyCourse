@@ -2,6 +2,7 @@ using System;
 using System.Numerics;
 using BaseEntity;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
@@ -52,19 +53,34 @@ namespace PlayerStateMachine
         {
             this.Input.Enable();
             
-            this.Input.Player.Movement.performed += ctx => this.MovementInput = ctx.ReadValue<Vector2>(); 
-            this.Input.Player.Movement.canceled += _ => this.MovementInput = Vector2.zero;
+            this.Input.Player.Movement.performed += this.OnMovementPerformed; 
+            this.Input.Player.Movement.canceled += this.OnMovementCancelled;
 
             if (this.EntityHealth != null)
                 this.EntityHealth.OnDied += this.HandleDeath;
         }
-        
+
+        private void OnMovementCancelled(InputAction.CallbackContext _)
+        {
+            this.MovementInput = Vector2.zero;
+        }
+
+        private void OnMovementPerformed(InputAction.CallbackContext ctx)
+        {
+            this.MovementInput = ctx.ReadValue<Vector2>();
+        }
+
         private void OnDisable()
         {
             this.Input.Disable();
 
             if (this.EntityHealth != null)
                 this.EntityHealth.OnDied -= this.HandleDeath;
+            
+            this.MovementInput = Vector2.zero;
+            
+            this.Input.Player.Movement.performed -= this.OnMovementPerformed;
+            this.Input.Player.Movement.canceled -= this.OnMovementCancelled;
         }
 
         protected override void Awake()

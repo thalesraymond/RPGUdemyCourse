@@ -99,6 +99,14 @@ namespace BaseEntity
             
             this.HandleRotate(this.RigidBody2D.linearVelocity.x);
         }
+        
+        public void SetHorizontalVelocity(float velocity)
+        {
+            if(this._isKnockbackActive)
+                return;
+
+            this.RigidBody2D.linearVelocity = new Vector2(velocity, this.RigidBody2D.linearVelocity.y);
+        }
 
         public void HandleRotate(float xDirection)
         {

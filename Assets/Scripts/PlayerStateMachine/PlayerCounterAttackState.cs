@@ -43,12 +43,11 @@ namespace PlayerStateMachine
         public override EntityState Update()
         {
             var nextState = base.Update();
+            if (nextState != null) return nextState;
             
             // avoid player being able to move
-            this.Player.SetVelocity(Vector2.zero);
-
-            if (nextState != null) return nextState;
-
+            this.Player.SetHorizontalVelocity(0f);
+            
             if (this.TriggerCalled)
                 return this.Player.IdleState;
 
