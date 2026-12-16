@@ -34,18 +34,19 @@ namespace BaseEntity
     
         private IEnumerator OnDamageVFXCoroutine()
         {
-            if(this._onDamageVFXCoroutine != null) 
-                this.StopCoroutine(this._onDamageVFXCoroutine);
-
             this._spriteRenderer.material = this.onDamageMaterial;
         
             yield return new WaitForSeconds(this.onDamageVFXDuration);
         
             this._spriteRenderer.material = this._originalMaterial;
+            this._onDamageVFXCoroutine = null;
         }
 
         public void PlayOnDamageVFX()
         {
+            if(this._onDamageVFXCoroutine != null) 
+                this.StopCoroutine(this._onDamageVFXCoroutine);
+            
             this._onDamageVFXCoroutine = this.StartCoroutine(this.OnDamageVFXCoroutine());
         }
     }
