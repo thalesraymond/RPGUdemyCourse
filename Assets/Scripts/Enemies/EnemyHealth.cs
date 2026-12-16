@@ -1,6 +1,4 @@
-using System;
 using BaseEntity;
-using PlayerStateMachine;
 using UnityEngine;
 
 namespace Enemies

@@ -31,7 +31,6 @@ namespace BaseEntity
         public Animator Animator { get; private set; }
     
         private bool _isKnockbackActive;
-        private float _knockbackTimer;
         private Coroutine _knockbackCoroutine;
 
         public bool IsGrounded { get; private set; }
@@ -190,7 +189,7 @@ namespace BaseEntity
             Gizmos.DrawLine(
                 this.primaryWallCheck.position,
                 this.primaryWallCheck.position
-                + Vector3.right * this.wallCheckDistance
+                + Vector3.right * this.wallCheckDistance * this.FacingDirection
             );
             
             Gizmos.color = Color.red;
@@ -198,7 +197,7 @@ namespace BaseEntity
             Gizmos.DrawLine(
                 this.secondaryWallCheck.position,
                 this.secondaryWallCheck.position
-                + Vector3.right * this.wallCheckDistance
+                + Vector3.right * this.wallCheckDistance * this.FacingDirection
             );
         }
     

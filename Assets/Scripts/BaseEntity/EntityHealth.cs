@@ -19,7 +19,7 @@ namespace BaseEntity
             get => this.currentHealth;
             private set
             {
-                this.currentHealth = Mathf.Clamp(value, 0f, this.maxHealth);;
+                this.currentHealth = Mathf.Clamp(value, 0f, this.maxHealth);
                 this.OnHealthChanged?.Invoke(this.currentHealth, this.maxHealth);
             }
         }
