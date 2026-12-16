@@ -1,4 +1,3 @@
-using System;
 using SharedBehavioursInterfaces;
 using UnityEngine;
 
@@ -16,9 +15,9 @@ namespace BaseEntity
         
         protected Transform AttackerTransform { get; private set; }
 
-        private void Awake()
+        protected virtual void Awake()
         {
-            this.AttackerTransform = this.GetComponent<Transform>();
+            this.AttackerTransform = this.transform;
             this._entityVFX = this.GetComponent<EntityVFX>();
         }
 
@@ -47,6 +46,9 @@ namespace BaseEntity
     
         private void OnDrawGizmos()
         {
+            if (this.targetCheck == null)
+                return;
+
             Gizmos.DrawWireSphere(this.targetCheck.position, this.targetCheckRadius);
         }
     }
