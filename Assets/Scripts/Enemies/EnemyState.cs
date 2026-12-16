@@ -33,6 +33,7 @@ namespace Enemies
             }
             
             var pendingState = this.EnemyObject.ConsumePendingState();
+            
             if (pendingState != null)
                 return pendingState;
             

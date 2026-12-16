@@ -52,6 +52,9 @@ namespace Enemies
         protected bool InCounterWindow { get; set; }
 
         public virtual bool CanBeCountered => this.InCounterWindow && !this.IsDead;
+        
+        public Transform Target { get; private set; }
+        public float LastTimeTargetDetected { get; private set; }
 
         private void OnEnable()
         {
@@ -83,7 +86,7 @@ namespace Enemies
 
             this.EnableCounterWindow(false);
 
-            if (attacker != null)
+            if (attacker)
                 this.HandleRotate(attacker.position.x - this.transform.position.x);
 
             this.OnCounterAttackReceived(attacker);
@@ -122,11 +125,25 @@ namespace Enemies
             base.Update();
         }
         
+        public void RegisterTarget(Transform target)
+        {
+            if (!target)
+                return;
+
+            this.Target = target;
+            this.LastTimeTargetDetected = Time.time;
+        }
+        
         // Move enemy towards player when attacked. Useful if a player is attacking from behind
         public void RecordDamage(Transform attacker)
         {
-            var attackerDirection = attacker.position - this.transform.position;
-            this.HandleRotate(attackerDirection.x);
+            if (!attacker)
+                return;
+
+            this.RegisterTarget(attacker);
+            
+            if (this.StateMachine.CurrentState is EnemyGroundedState && this._pendingState == null)
+                this.RequestState(this.BattleState);
         }
 
         public RaycastHit2D PlayerDetection()

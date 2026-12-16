@@ -18,6 +18,11 @@ namespace UI
             this._slider = this.GetComponent<Slider>();
         }
 
+        private void Start()
+        {
+            this._slider.value = this._entityHealth.CurrentHealth / this._entityHealth.MaxHealth;
+        }
+
         private void OnEnable()
         {
             this._entity.OnFlipped += this.OnFlipped;

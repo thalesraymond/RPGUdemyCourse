@@ -7,9 +7,6 @@ namespace Enemies
     {
         private const float HorizontalDeadzone = 0.1f;
 
-        private Transform _player;
-        private float _lastTimePlayerDetected;
-
         public EnemyBattleState(Enemy enemyObject, StateMachine stateMachine, string animationBoolName) 
             : base(enemyObject, stateMachine, animationBoolName)
         {
@@ -18,11 +15,11 @@ namespace Enemies
         public override void Enter()
         {
             base.Enter();
-
-            if (!this._player)
-                this._player = this.EnemyObject.PlayerDetection().transform;
             
-            this._lastTimePlayerDetected = Time.time;
+            var hit = this.EnemyObject.PlayerDetection();
+            
+            if (hit)
+                this.EnemyObject.RegisterTarget(hit.transform);
 
             if (this.ShouldRetreat())
                 this.RetreatFromPlayer();
@@ -38,15 +35,16 @@ namespace Enemies
             if (this.EnemyObject.IsPlayerDead)
                 return this.EnemyObject.IdleState;
 
-            if (this.EnemyObject.PlayerDetection()) 
-                this._lastTimePlayerDetected = Time.time;
-            
-            var timeSincePlayerDetected = Time.time - this._lastTimePlayerDetected;
+            var hit = this.EnemyObject.PlayerDetection();
+            if (hit)
+                this.EnemyObject.RegisterTarget(hit.transform);
+
+            var	timeSincePlayerDetected = Time.time - this.EnemyObject.LastTimeTargetDetected;
             
             if (timeSincePlayerDetected > this.EnemyObject.battleTimeDuration)
                 return this.EnemyObject.IdleState;
             
-            if (this.WithinAttackRange() && this.EnemyObject.PlayerDetection())
+            if (this.WithinAttackRange() && hit)
                 return this.EnemyObject.AttackState;
             
             if (!this.EnemyObject.IsGrounded)
@@ -71,6 +69,9 @@ namespace Enemies
 
         private void MoveTowardsPlayer()
         {
+            if (this.ShouldRetreat())
+                return;
+            
             this.EnemyObject.SetVelocity(new Vector2(
                 this.EnemyObject.battleMoveSpeed * this.GetDirectionToPlayer(),
                 this.RigidBody2D.linearVelocity.y));
@@ -84,26 +85,26 @@ namespace Enemies
 
         private bool IsPlayerAtSameHeight()
         {
-            if (!this._player)
+            if (!this.EnemyObject.Target)
                 return false;
 
-            return Mathf.Abs(this._player.position.y - this.EnemyObject.transform.position.y)
+            return Mathf.Abs(this.EnemyObject.Target.position.y - this.EnemyObject.transform.position.y)
                    <= this.EnemyObject.attackHeightTolerance;
         }
 
         private float GetDistanceToPlayer()
         {
-            return !this._player 
+            return !this.EnemyObject.Target 
                 ? float.MaxValue 
-                : Mathf.Abs(this._player.position.x - this.EnemyObject.transform.position.x);
+                : Mathf.Abs(this.EnemyObject.Target.position.x - this.EnemyObject.transform.position.x);
         }
 
         private int GetDirectionToPlayer()
         {
-            if (!this._player)
+            if (!this.EnemyObject.Target)
                 return 0;
 
-            var deltaX = this._player.position.x - this.EnemyObject.transform.position.x;
+            var deltaX = this.EnemyObject.Target.position.x - this.EnemyObject.transform.position.x;
 
             if (Mathf.Abs(deltaX) <= HorizontalDeadzone)
                 return 0;

@@ -11,6 +11,8 @@ namespace Enemies
         public override void Enter()
         {
             base.Enter();
+            
+            this.EnemyObject.CancelKnockback();
 
             this.EnemyObject.EnableCounterWindow(false);
             this.Animator.enabled = false; // disable animation to freeze enemy before death

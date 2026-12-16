@@ -9,8 +9,10 @@ namespace BaseEntity
         private EntityVFX _entityVFX;
         private Entity _entity;
     
-        [SerializeField] protected float maxHealth = 100;
+        [SerializeField] protected float maxHealth = 100f;
         [SerializeField] private float currentHealth;
+        
+        public float MaxHealth => this.maxHealth;
 
         public float CurrentHealth
         {
@@ -21,7 +23,6 @@ namespace BaseEntity
                 this.OnHealthChanged?.Invoke(this.currentHealth, this.maxHealth);
             }
         }
-
         [SerializeField] protected bool isDead;
     
         public event Action OnDied;
@@ -50,7 +51,7 @@ namespace BaseEntity
 
         public virtual void TakeDamage(float damage, Transform attacker)
         {
-            if (this.isDead)
+            if (this.IsDead)
                 return;
         
             this._entityVFX.PlayOnDamageVFX();
@@ -58,6 +59,10 @@ namespace BaseEntity
             this.ReduceHealth(damage);
         
             var isHeavyDamage = this.IsHeavyDamage(damage);
+
+            if (this.IsDead)
+                return; 
+            
             this._entity.ReceiveKnockback(
                 this.CalculateKnockbackPower(attacker, isHeavyDamage), 
                 this.CalculateKnockbackDuration(isHeavyDamage));
