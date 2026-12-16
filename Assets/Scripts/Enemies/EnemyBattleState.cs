@@ -44,11 +44,11 @@ namespace Enemies
             if (timeSincePlayerDetected > this.EnemyObject.battleTimeDuration)
                 return this.EnemyObject.IdleState;
             
-            if (this.WithinAttackRange() && hit && !this.ShouldRetreat())
-                return this.EnemyObject.AttackState;
-            
             if (!this.EnemyObject.IsGrounded)
                 return null;
+            
+            if (this.WithinAttackRange() && hit && !this.ShouldRetreat())
+                return this.EnemyObject.AttackState;
             
             this.MoveTowardsPlayer();
 
