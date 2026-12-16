@@ -27,6 +27,12 @@ namespace BaseEntity
 
         public void CreateOnHitVFX(Transform target)
         {
+            if (this.hitVFXPrefab == null)
+            {
+                Debug.LogWarning("No hit VFX prefab assigned");
+                return;
+            }
+            
             var hitVFX =Instantiate(this.hitVFXPrefab, target.position, Quaternion.identity);
             
             hitVFX.GetComponentInChildren<SpriteRenderer>().color = this.hitColor;

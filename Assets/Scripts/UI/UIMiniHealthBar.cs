@@ -19,7 +19,7 @@ namespace UI
 
         private void Start()
         {
-            this._slider.value = this._entityHealth.CurrentHealth / this._entityHealth.MaxHealth;
+            this._slider.value = this._entityHealth.HealthRatio;
         }
 
         private void OnEnable()
@@ -42,7 +42,7 @@ namespace UI
 
         private void OnHealthChanged(float currentHealth, float maxHealth)
         {
-            this._slider.value = currentHealth / maxHealth;
+            this._slider.value = this._entityHealth.HealthRatio;
         }
     }
 }

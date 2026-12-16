@@ -23,6 +23,18 @@ namespace BaseEntity
                 this.OnHealthChanged?.Invoke(this.currentHealth, this.maxHealth);
             }
         }
+
+        public float HealthRatio
+        {
+            get
+            {
+                if (this.MaxHealth <= 0f)
+                    return 0f;
+
+                return this.CurrentHealth / this.MaxHealth;
+            }
+        }
+        
         [SerializeField] protected bool isDead;
     
         public event Action OnDied;
@@ -60,12 +72,12 @@ namespace BaseEntity
         
             var isHeavyDamage = this.IsHeavyDamage(damage);
 
-            if (this.IsDead)
-                return false; 
-            
-            this._entity.ReceiveKnockback(
-                this.CalculateKnockbackPower(attacker, isHeavyDamage), 
-                this.CalculateKnockbackDuration(isHeavyDamage));
+            if (!this.IsDead)
+            {
+                this._entity.ReceiveKnockback(
+                    this.CalculateKnockbackPower(attacker, isHeavyDamage),
+                    this.CalculateKnockbackDuration(isHeavyDamage));
+            }
 
             return true;
         }

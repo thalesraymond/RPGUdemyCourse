@@ -32,8 +32,16 @@ namespace BaseEntity
                     continue;
                 
                 var damageTaken = damageable.TakeDamage(this.damageValue, this.AttackerTransform);
+
+                if (!damageTaken) continue;
                 
-                if(damageTaken) this._entityVFX.CreateOnHitVFX(targetCollider.transform);
+                if (this._entityVFX == null)
+                {
+                    Debug.LogWarning("No VFX assigned to entity");
+                    return;
+                }
+                    
+                this._entityVFX.CreateOnHitVFX(targetCollider.transform);
             }
         }
     

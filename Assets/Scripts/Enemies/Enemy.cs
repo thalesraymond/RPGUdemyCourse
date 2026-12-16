@@ -91,8 +91,7 @@ namespace Enemies
             if (attacker)
                 this.HandleRotate(attacker.position.x - this.transform.position.x);
 
-            this.OnCounterAttackReceived(attacker);
-            return true;
+            return this.OnCounterAttackReceived(attacker);
         }
 
         protected virtual bool OnCounterAttackReceived(Transform attacker)
