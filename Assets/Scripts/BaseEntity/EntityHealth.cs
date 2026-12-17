@@ -1,5 +1,6 @@
 using System;
 using SharedBehavioursInterfaces;
+using StatSystem;
 using UnityEngine;
 
 namespace BaseEntity
@@ -8,19 +9,17 @@ namespace BaseEntity
     {
         private EntityVFX _entityVFX;
         private Entity _entity;
-    
-        [SerializeField] protected float maxHealth = 100f;
-        [SerializeField] private float currentHealth;
+        private EntityStats _entityStats;
         
-        public float MaxHealth => this.maxHealth;
+        [SerializeField] private float currentHealth;
 
         public float CurrentHealth
         {
             get => this.currentHealth;
             private set
             {
-                this.currentHealth = Mathf.Clamp(value, 0f, this.maxHealth);
-                this.OnHealthChanged?.Invoke(this.currentHealth, this.maxHealth);
+                this.currentHealth = Mathf.Clamp(value, 0f, this._entityStats.GetMaxHealth());
+                this.OnHealthChanged?.Invoke(this.currentHealth, this._entityStats.GetMaxHealth());
             }
         }
 
@@ -28,10 +27,10 @@ namespace BaseEntity
         {
             get
             {
-                if (this.MaxHealth <= 0f)
+                if (this._entityStats.GetMaxHealth() <= 0f)
                     return 0f;
 
-                return this.CurrentHealth / this.MaxHealth;
+                return this.CurrentHealth / this._entityStats.GetMaxHealth();
             }
         }
         
@@ -54,8 +53,10 @@ namespace BaseEntity
         {
             this._entityVFX = this.GetComponent<EntityVFX>();
             this._entity = this.GetComponent<Entity>();
+            this._entityStats = this.GetComponent<EntityStats>();
         
-            this.CurrentHealth = this.maxHealth;
+            this.CurrentHealth = this._entityStats.GetMaxHealth();
+            
             if(this._entityVFX == null)
                 throw new MissingComponentException("EntityVFX");
         }
@@ -99,7 +100,7 @@ namespace BaseEntity
             ? this.heavyKnockbackDuration 
             : this.knockbackDuration;
     
-        private bool IsHeavyDamage(float damage) => damage / this.maxHealth >= this.heavyDamageThreshold;
+        private bool IsHeavyDamage(float damage) => damage / this._entityStats.GetMaxHealth() >= this.heavyDamageThreshold;
 
         private void ReduceHealth(float damage)
         {
