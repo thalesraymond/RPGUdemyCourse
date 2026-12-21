@@ -17,5 +17,13 @@ namespace StatSystem
         
             return baseHealthPoints + bonusHealthPoints;
         }
+
+        public float GetEvasion()
+        {
+            var baseEvasion = this.defensiveStats.evasion.GetValue();
+            var bonusEvasion = this.majorStats.agility.GetValue() * 0.5f;
+
+            return baseEvasion + bonusEvasion;
+        }
     }
 }

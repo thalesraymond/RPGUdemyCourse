@@ -2,6 +2,7 @@ using System;
 using SharedBehavioursInterfaces;
 using StatSystem;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace BaseEntity
 {
@@ -66,7 +67,10 @@ namespace BaseEntity
         {
             if (this.IsDead)
                 return false;
-        
+
+            if (this.AttackEvaded())
+                return false;
+
             this._entityVFX.PlayOnDamageVFX();
 
             this.ReduceHealth(damage);
@@ -82,6 +86,8 @@ namespace BaseEntity
 
             return true;
         }
+
+        private bool AttackEvaded() => Random.Range(0f, 100f) < this._entityStats.GetEvasion();
 
         private Vector2 CalculateKnockbackPower(Transform attacker, bool isHeavyDamage)
         {
