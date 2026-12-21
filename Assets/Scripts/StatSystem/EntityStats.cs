@@ -23,7 +23,9 @@ namespace StatSystem
             var baseEvasion = this.defensiveStats.evasion.GetValue();
             var bonusEvasion = this.majorStats.agility.GetValue() * 0.5f;
 
-            return baseEvasion + bonusEvasion;
+            const float evasionCap = 80f;
+
+            return Mathf.Clamp(baseEvasion + bonusEvasion, 0f, evasionCap);
         }
     }
 }
