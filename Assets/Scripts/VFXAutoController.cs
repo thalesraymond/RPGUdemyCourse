@@ -13,6 +13,10 @@ public class VFXAutoController : MonoBehaviour
     [Space]
     [SerializeField] private float yMinOffset = -.3f;
     [SerializeField] private float yMaxOffset = .3f;
+    [Space]
+    [Header("Random Rotation Setup")]
+    [SerializeField] private float minRotation = 0;
+    [SerializeField] private float maxRotation = 360;
 
     private void Start()
     {
@@ -39,7 +43,7 @@ public class VFXAutoController : MonoBehaviour
         if (!this.randomRotation)
             return;
         
-        var rotation = Random.Range(0, 360);
+        var rotation = Random.Range(this.minRotation, this.maxRotation);
         this.transform.rotation = Quaternion.Euler(0, 0, rotation);
     }
 }

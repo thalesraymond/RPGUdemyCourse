@@ -1,12 +1,14 @@
 using SharedBehavioursInterfaces;
+using StatSystem;
 using UnityEngine;
 
 namespace BaseEntity
 {
     public class EntityCombat : MonoBehaviour
     {
-        public float damageValue = 1;
         private EntityVFX _entityVFX;
+        
+        private EntityStats _entityStats;
     
         [Header("TargetDetection")]
         [SerializeField] private Transform targetCheck;
@@ -19,6 +21,7 @@ namespace BaseEntity
         {
             this.AttackerTransform = this.transform;
             this._entityVFX = this.GetComponent<EntityVFX>();
+            this._entityStats = this.GetComponent<EntityStats>();   
         }
 
         public void PerformAttack()
@@ -30,8 +33,9 @@ namespace BaseEntity
                 
                 if (damageable == null)
                     continue;
-                
-                var damageTaken = damageable.TakeDamage(this.damageValue, this.AttackerTransform);
+
+                var damageResult = this._entityStats.GetPhysicalDamage();
+                var damageTaken = damageable.TakeDamage(damageResult.Damage, this.AttackerTransform);
 
                 if (!damageTaken) continue;
                 
@@ -41,7 +45,7 @@ namespace BaseEntity
                     continue;
                 }
                     
-                this._entityVFX.CreateOnHitVFX(targetCollider.transform);
+                this._entityVFX.CreateOnHitVFX(targetCollider.transform, damageResult.IsCritical);
             }
         }
     

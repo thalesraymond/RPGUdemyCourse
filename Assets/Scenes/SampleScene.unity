@@ -65142,6 +65142,7 @@ MonoBehaviour:
   onDamageVFXDuration: 0.2
   hitVFXPrefab: {fileID: 0}
   hitColor: {r: 1, g: 1, b: 1, a: 1}
+  critHitVfx: {fileID: 0}
 --- !u!1 &313871053
 GameObject:
   m_ObjectHideFlags: 0
@@ -66294,7 +66295,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e7a2e8a6912d6255a6f39608b4e40af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityCombat
-  damageValue: 5
   targetCheck: {fileID: 1450858582}
   targetCheckRadius: 1
   targetLayer:
@@ -66335,6 +66335,7 @@ MonoBehaviour:
   onDamageVFXDuration: 0.2
   hitVFXPrefab: {fileID: 1428709183452625822, guid: 992b9a83202d7d2f495343ad823d3201, type: 3}
   hitColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
+  critHitVfx: {fileID: 8173206387993514776, guid: 2772e71436c912f439d197c2ff4411c1, type: 3}
   attackAlert: {fileID: 10045784}
 --- !u!114 &684593502
 MonoBehaviour:
@@ -272983,7 +272984,7 @@ Tilemap:
       - {fileID: -8834423205497081501, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: -1888627308780717856, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: 6415180595139034459, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
-      m_AnimationSpeed: 6.1666255
+      m_AnimationSpeed: 4.3321705
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 16, y: 0, z: 0}
@@ -272996,7 +272997,7 @@ Tilemap:
       - {fileID: -8834423205497081501, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: -1888627308780717856, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: 6415180595139034459, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
-      m_AnimationSpeed: 4.853632
+      m_AnimationSpeed: 9.651642
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -276743,6 +276744,7 @@ MonoBehaviour:
   onDamageVFXDuration: 0.2
   hitVFXPrefab: {fileID: 1428709183452625822, guid: 992b9a83202d7d2f495343ad823d3201, type: 3}
   hitColor: {r: 0.7848822, g: 0.9528302, b: 0, a: 1}
+  critHitVfx: {fileID: 8173206387993514776, guid: 2772e71436c912f439d197c2ff4411c1, type: 3}
 --- !u!114 &1627843686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276755,7 +276757,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2e12558867247b9bcf366be78636c1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateMachine.PlayerCombat
-  damageValue: 5
   targetCheck: {fileID: 700986068}
   targetCheckRadius: 1
   targetLayer:
@@ -276780,7 +276781,7 @@ MonoBehaviour:
     strength:
       baseValue: 0
     agility:
-      baseValue: 40
+      baseValue: 0
     intelligence:
       baseValue: 0
     vitality:
@@ -276789,9 +276790,9 @@ MonoBehaviour:
     damage:
       baseValue: 10
     criticalChance:
-      baseValue: 0
+      baseValue: 100
     criticalPower:
-      baseValue: 0
+      baseValue: 250
     fireDamage:
       baseValue: 0
     iceDamage:
@@ -276802,7 +276803,7 @@ MonoBehaviour:
     armor:
       baseValue: 0
     evasion:
-      baseValue: 20
+      baseValue: 0
     fireResistance:
       baseValue: 0
     iceResistance:
