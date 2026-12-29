@@ -70,12 +70,20 @@ namespace BaseEntity
 
             if (this.AttackEvaded())
                 return false;
+            
+            var attackerStats = attacker.GetComponent<EntityStats>();
+            var armorReduction = attackerStats != null ? attackerStats.GetArmorReduction() : 0f;
+            
+            var mitigation = this._entityStats.GetArmorMitigation(armorReduction);
+            
+            var realDamage = damage * (1 - mitigation);
+            Debug.Log($"Real damage: {realDamage}");
 
             this._entityVFX.PlayOnDamageVFX();
 
-            this.ReduceHealth(damage);
+            this.ReduceHealth(realDamage);
         
-            var isHeavyDamage = this.IsHeavyDamage(damage);
+            var isHeavyDamage = this.IsHeavyDamage(realDamage);
 
             if (!this.IsDead)
             {

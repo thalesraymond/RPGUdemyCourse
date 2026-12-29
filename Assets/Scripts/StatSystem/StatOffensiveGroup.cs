@@ -9,6 +9,7 @@ namespace StatSystem
         public Stat damage;
         public Stat criticalChance;
         public Stat criticalPower;
+        public Stat armorReduction;
         
         //elemental
         public Stat fireDamage;

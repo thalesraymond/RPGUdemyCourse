@@ -9,6 +9,8 @@ namespace StatSystem
         public StatMajorGroup majorStats;
         public StatOffensiveGroup offensiveStats;
         public StatDefensiveGroup defensiveStats;
+        
+        private const float ArmorMitigationCap = 0.85f;
 
         public PhysicalDamageResult GetPhysicalDamage()
         {
@@ -29,6 +31,27 @@ namespace StatSystem
             var finalDamage = isCritical ? totalBaseDamage * critPower : totalBaseDamage;
 
             return new PhysicalDamageResult(finalDamage, isCritical);
+        }
+
+        public float GetArmorMitigation(float armorReduction)
+        {
+            var baseArmor = this.defensiveStats.armor.GetValue();
+            var bonusArmor = this.majorStats.vitality.GetValue();
+            var totalArmor = baseArmor + bonusArmor;
+
+            var reductionMultiplier = Mathf.Clamp01(1f - armorReduction);
+            var effectiveArmor = totalArmor * reductionMultiplier;
+            
+            var mitigation = effectiveArmor / (effectiveArmor + 100f);
+            
+            return Mathf.Clamp(mitigation, 0f, ArmorMitigationCap);
+        }
+
+        public float GetArmorReduction()
+        {
+            var finalReduction = this.offensiveStats.armorReduction.GetValue() / 100f;
+
+            return finalReduction;
         }
 
         public float GetMaxHealth()
