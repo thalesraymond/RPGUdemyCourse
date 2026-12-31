@@ -12,6 +12,6 @@ namespace StatSystem
         //elemental resistance
         public Stat fireResistance;
         public Stat iceResistance;
-        public Stat lightingResistance;
+        public Stat lightningResistance;
     }
 }

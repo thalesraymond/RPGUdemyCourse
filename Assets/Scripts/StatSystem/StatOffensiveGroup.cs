@@ -14,6 +14,6 @@ namespace StatSystem
         //elemental
         public Stat fireDamage;
         public Stat iceDamage;
-        public Stat lightingDamage;
+        public Stat lightningDamage;
     }
 }

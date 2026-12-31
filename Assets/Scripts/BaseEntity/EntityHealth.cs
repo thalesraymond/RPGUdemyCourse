@@ -63,7 +63,7 @@ namespace BaseEntity
         }
         
 
-        public virtual bool TakeDamage(float damage, Transform attacker)
+        public virtual bool TakeDamage(PhysicalDamage physicalDamage, ElementalDamage elementalDamage, Transform attacker)
         {
             if (this.IsDead)
                 return false;
@@ -76,8 +76,9 @@ namespace BaseEntity
             
             var mitigation = this._entityStats.GetArmorMitigation(armorReduction);
             
-            var realDamage = damage * (1 - mitigation);
-            Debug.Log($"Real damage: {realDamage}");
+            var realDamage = physicalDamage.Damage * (1 - mitigation);
+
+            Debug.Log($"ElementalDamage: {elementalDamage.Damage}");
 
             this._entityVFX.PlayOnDamageVFX();
 
@@ -111,7 +112,7 @@ namespace BaseEntity
         }
     
         private float CalculateKnockbackDuration(bool isHeavyDamage) => isHeavyDamage 
-            ? this.heavyKnockbackDuration 
+            ? this.heavyKnockbackDuration
             : this.knockbackDuration;
     
         private bool IsHeavyDamage(float damage) => damage / this._entityStats.GetMaxHealth() >= this.heavyDamageThreshold;

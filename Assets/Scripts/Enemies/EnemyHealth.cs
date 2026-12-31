@@ -1,4 +1,5 @@
 using BaseEntity;
+using StatSystem;
 using UnityEngine;
 
 namespace Enemies
@@ -14,11 +15,11 @@ namespace Enemies
             this._enemy = this.GetComponent<Enemy>();
         }
 
-        public override bool TakeDamage(float damage, Transform attacker)
+        public override bool TakeDamage(PhysicalDamage physicalDamage, ElementalDamage elementalDamage, Transform attacker)
         {
-            var canTakeDamage = base.TakeDamage(damage, attacker);
+            var canTakeDamage = base.TakeDamage(physicalDamage, elementalDamage, attacker);
 
-            if (this.IsDead || damage <= 0f || !canTakeDamage) return false;
+            if (this.IsDead || physicalDamage.Damage <= 0f || !canTakeDamage) return false;
             
             this._enemy.RecordDamage(attacker);
             

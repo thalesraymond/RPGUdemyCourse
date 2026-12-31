@@ -1,11 +1,11 @@
 namespace StatSystem
 {
-    public class PhysicalDamageResult
+    public readonly struct PhysicalDamage
     {
         public float Damage { get; }
         public bool IsCritical { get; }
 
-        public PhysicalDamageResult(float damage, bool isCritical)
+        public PhysicalDamage(float damage, bool isCritical)
         {
             this.Damage = damage;
             this.IsCritical = isCritical;

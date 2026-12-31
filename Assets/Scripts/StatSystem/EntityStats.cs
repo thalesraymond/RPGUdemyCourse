@@ -12,7 +12,51 @@ namespace StatSystem
         
         private const float ArmorMitigationCap = 0.85f;
 
-        public PhysicalDamageResult GetPhysicalDamage()
+        public ElementalDamage GetElementalDamage()
+        {
+            var fireDamage = this.offensiveStats.fireDamage.GetValue();
+            var iceDamage = this.offensiveStats.iceDamage.GetValue();
+            var lightningDamage = this.offensiveStats.lightningDamage.GetValue();
+            
+            var bonusElementalDamage = this.majorStats.intelligence.GetValue();
+
+            if (fireDamage <= 0 && iceDamage <= 0 && lightningDamage <= 0)
+                return new ElementalDamage(ElementType.None, 0);
+
+            var highestDamage = fireDamage;
+            var highestDamageType = ElementType.Fire;
+
+            if (iceDamage > highestDamage)
+            {
+                highestDamageType = ElementType.Ice;
+                highestDamage = iceDamage;
+            }
+            if (lightningDamage > highestDamage)
+            {
+                highestDamageType = ElementType.Lightning;
+                highestDamage = lightningDamage;
+            }
+
+            var secondaryElementalDamageBonus = GetSecondaryElementalDamageBonus(highestDamageType, fireDamage, iceDamage, lightningDamage);
+            var finalDamage = highestDamage + secondaryElementalDamageBonus + bonusElementalDamage;
+            
+            return new ElementalDamage(highestDamageType, finalDamage);
+        }
+        
+        private static float GetSecondaryElementalDamageBonus(ElementType highestDamageType, float fireDamage, float iceDamage, float lightningDamage)
+        {
+            if (highestDamageType == ElementType.None)
+                return 0f;
+
+            const float multiplier = 0.5f;
+            var bonusFire = fireDamage * (highestDamageType == ElementType.Fire ? 0f : multiplier);
+            var bonusIce = iceDamage * (highestDamageType == ElementType.Ice ? 0f : multiplier);
+            var bonusLightning = lightningDamage * (highestDamageType == ElementType.Lightning ? 0f : multiplier);
+
+            return bonusFire + bonusIce + bonusLightning;
+        }
+        
+        public PhysicalDamage GetPhysicalDamage()
         {
             var baseDamage = this.offensiveStats.damage.GetValue();
             var bonusDamage = this.majorStats.strength.GetValue();
@@ -30,7 +74,7 @@ namespace StatSystem
             
             var finalDamage = isCritical ? totalBaseDamage * critPower : totalBaseDamage;
 
-            return new PhysicalDamageResult(finalDamage, isCritical);
+            return new PhysicalDamage(finalDamage, isCritical);
         }
 
         public float GetArmorMitigation(float armorReduction)

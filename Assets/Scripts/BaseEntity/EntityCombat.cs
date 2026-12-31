@@ -35,7 +35,8 @@ namespace BaseEntity
                     continue;
 
                 var damageResult = this._entityStats.GetPhysicalDamage();
-                var damageTaken = damageable.TakeDamage(damageResult.Damage, this.AttackerTransform);
+                var elementalDamage = this._entityStats.GetElementalDamage();
+                var damageTaken = damageable.TakeDamage(damageResult, elementalDamage, this.AttackerTransform);
 
                 if (!damageTaken) continue;
                 

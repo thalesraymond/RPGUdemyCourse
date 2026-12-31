@@ -1,5 +1,6 @@
 using BaseEntity;
 using SharedBehavioursInterfaces;
+using StatSystem;
 using UnityEngine;
 
 public class Chest : MonoBehaviour, IDamageable
@@ -20,7 +21,7 @@ public class Chest : MonoBehaviour, IDamageable
         this._entityVFX = this.GetComponent<EntityVFX>();
     }
 
-    public bool TakeDamage(float damage, Transform attacker)
+    public bool TakeDamage(PhysicalDamage damage, ElementalDamage elementalDamage, Transform attacker)
     {
         if (this._isOpened) return false;
         this._isOpened = true;

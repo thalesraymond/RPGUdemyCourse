@@ -66370,11 +66370,11 @@ MonoBehaviour:
     armorReduction:
       baseValue: 0
     fireDamage:
-      baseValue: 0
+      baseValue: 10
     iceDamage:
-      baseValue: 0
-    lightingDamage:
-      baseValue: 0
+      baseValue: 20
+    lightningDamage:
+      baseValue: 30
   defensiveStats:
     armor:
       baseValue: 0
@@ -66384,7 +66384,7 @@ MonoBehaviour:
       baseValue: 0
     iceResistance:
       baseValue: 0
-    lightingResistance:
+    lightningResistance:
       baseValue: 0
 --- !u!1 &700986067
 GameObject:
@@ -272986,7 +272986,7 @@ Tilemap:
       - {fileID: -8834423205497081501, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: -1888627308780717856, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: 6415180595139034459, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
-      m_AnimationSpeed: 8.313841
+      m_AnimationSpeed: 6.922286
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 16, y: 0, z: 0}
@@ -272999,7 +272999,7 @@ Tilemap:
       - {fileID: -8834423205497081501, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: -1888627308780717856, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
       - {fileID: 6415180595139034459, guid: 94526d7bde66ccb9b83a9610cb64b732, type: 3}
-      m_AnimationSpeed: 10.704836
+      m_AnimationSpeed: 9.473256
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -276778,7 +276778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityStats
   maxHealthPoints:
-    baseValue: 100
+    baseValue: 100000
   majorStats:
     strength:
       baseValue: 0
@@ -276801,7 +276801,7 @@ MonoBehaviour:
       baseValue: 0
     iceDamage:
       baseValue: 0
-    lightingDamage:
+    lightningDamage:
       baseValue: 0
   defensiveStats:
     armor:
@@ -276812,7 +276812,7 @@ MonoBehaviour:
       baseValue: 0
     iceResistance:
       baseValue: 0
-    lightingResistance:
+    lightningResistance:
       baseValue: 0
 --- !u!1 &1687332147
 GameObject:
